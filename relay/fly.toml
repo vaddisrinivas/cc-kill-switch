@@ -1,0 +1,26 @@
+app = "kill-switch-relay"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  # Set these via `fly secrets set`
+  # RELAY_AUTH_TOKEN = "..."
+  # LOCAL_DAEMON_URL = "https://your-machine.tail1234.ts.net"
+  # LOCAL_SECRET_KEY = "..."
+  # KNOWN_USERS = '{"1234567890": "srinivasvaddi"}'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[http_service.checks]]
+  grace_period = "10s"
+  interval = "30s"
+  method = "GET"
+  path = "/health"
+  timeout = "5s"
