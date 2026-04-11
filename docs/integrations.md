@@ -10,7 +10,7 @@ cc-retrospect's Stop hook runs on every session end. It computes `today_cost` fr
 
 **How it's wired** (`~/.cc-retrospect/config.env`):
 ```
-SCRIPTS__ON_BUDGET_ALERT=["notify:$CC_DAILY_COST spent today (tier: $CC_BUDGET_TIER)","python3 /Users/srinivasvaddi/Projects/kill-switch/kill_switch.py kill --reason 'Budget $CC_DAILY_COST ($CC_BUDGET_TIER)'"]
+SCRIPTS__ON_BUDGET_ALERT=["notify:$CC_DAILY_COST spent today (tier: $CC_BUDGET_TIER)","python3 /Users/srinivasvaddi/Projects/cc-kill-switch/kill_switch.py kill --reason 'Budget $CC_DAILY_COST ($CC_BUDGET_TIER)'"]
 ```
 
 cc-retrospect passes these env vars to the script:
@@ -74,10 +74,10 @@ cc-later's own budget gate (`LIMITS_BACKOFF_AT_PCT`) still applies independently
 kill-switch is registered in cc-manager's tool registry (`registry/tools.json`). Running `ccm install kill-switch` wires the prompt-blocking hook into `~/.claude/settings.json` for `UserPromptSubmit` and `PreToolUse` events.
 
 The registry entry specifies:
-- `detect.command`: `python3 ~/Projects/kill-switch/kill_switch.py status`
+- `detect.command`: `python3 ~/Projects/cc-kill-switch/kill_switch.py status`
 - `integration.type`: `hook`
 - Hook events: `UserPromptSubmit`, `PreToolUse`
-- Hook command: `bash ~/Projects/kill-switch/hooks/kill-switch-hook.sh`
+- Hook command: `bash ~/Projects/cc-kill-switch/hooks/kill-switch-hook.sh`
 
 ## Data flow summary
 

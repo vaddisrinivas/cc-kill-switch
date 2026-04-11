@@ -40,7 +40,7 @@ Add these entries to `~/.claude/settings.json` → `hooks`:
         "hooks": [
           {
             "type": "command",
-            "command": "bash /Users/srinivasvaddi/Projects/kill-switch/hooks/kill-switch-hook.sh",
+            "command": "bash /Users/srinivasvaddi/Projects/cc-kill-switch/hooks/kill-switch-hook.sh",
             "timeout": 2000
           }
         ]
@@ -52,7 +52,7 @@ Add these entries to `~/.claude/settings.json` → `hooks`:
         "hooks": [
           {
             "type": "command",
-            "command": "bash /Users/srinivasvaddi/Projects/kill-switch/hooks/kill-switch-hook.sh",
+            "command": "bash /Users/srinivasvaddi/Projects/cc-kill-switch/hooks/kill-switch-hook.sh",
             "timeout": 2000
           }
         ]
